@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorting Algorithm Visualizer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="hero">
+            <div>
+                <p class="eyebrow">Interactive Learning</p>
+                <h1>Sorting Algorithm Visualizer</h1>
+                <p class="subtitle">Explore classic sorting strategies with lively animations, live statistics, and intuitive controls.</p>
+                <div class="hero-meta">
+                    <span class="chip">6 Algorithms</span>
+                    <span class="chip">Live Metrics</span>
+                    <span class="chip">Responsive UI</span>
+                </div>
+            </div>
+            <div class="hero-badge">Live • Interactive • Educational</div>
+        </header>
+
+        <section class="controls">
+            <div class="control-grid">
+                <div class="control-group">
+                    <label for="algorithm">Algorithm</label>
+                    <select id="algorithm">
+                        <option value="bubble">Bubble Sort</option>
+                        <option value="insertion">Insertion Sort</option>
+                        <option value="selection">Selection Sort</option>
+                        <option value="merge">Merge Sort</option>
+                        <option value="quick">Quick Sort</option>
+                        <option value="heap">Heap Sort</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="speed">Speed: <span id="speedValue">50</span></label>
+                    <input type="range" id="speed" min="1" max="100" value="50">
+                </div>
+
+                <div class="control-group">
+                    <label for="arraySize">Array Size: <span id="arraySizeValue">50</span></label>
+                    <input type="range" id="arraySize" min="10" max="100" value="50">
+                </div>
+
+                <div class="control-group">
+                    <label for="arrayPreset">Array Pattern</label>
+                    <select id="arrayPreset">
+                        <option value="random">Random</option>
+                        <option value="nearly">Nearly Sorted</option>
+                        <option value="reverse">Reverse Sorted</option>
+                        <option value="few">Few Unique</option>
+                    </select>
+                </div>
+
+                <div class="control-group action-group">
+                    <div class="button-group">
+                        <button id="startBtn" class="primary">Start</button>
+                        <button id="stepModeBtn" class="secondary">Step Mode: Off</button>
+                        <button id="stepBtn" class="ghost" disabled>Step</button>
+                        <button id="generateBtn" class="secondary">New Array</button>
+                        <button id="resetBtn" class="ghost">Reset</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="dashboard">
+            <div class="visualizer-card">
+                <div class="visualizer-header">
+                    <div>
+                        <h2>Visualization</h2>
+                        <p id="statusText">Ready to sort</p>
+                    </div>
+                    <div class="status-pill idle" id="statusBadge">Idle</div>
+                </div>
+
+                <div class="visualizer">
+                    <div class="array-container" id="arrayContainer"></div>
+                </div>
+
+                <div class="legend">
+                    <div class="legend-item">
+                        <div class="legend-color default"></div>
+                        <span>Unsorted</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color comparing"></div>
+                        <span>Comparing</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color swapping"></div>
+                        <span>Swapping</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color sorted"></div>
+                        <span>Sorted</span>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="info-card">
+                <h3>Algorithm Insights</h3>
+                <p id="algorithmInfo">Bubble sort repeatedly compares adjacent items and swaps them when they are out of order.</p>
+
+                <div class="metric-grid">
+                    <div class="metric">
+                        <span class="metric-label">Comparisons</span>
+                        <strong id="comparisonCount">0</strong>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Swaps</span>
+                        <strong id="swapCount">0</strong>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Time</span>
+                        <strong id="timeCount">0.0s</strong>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Steps</span>
+                        <strong id="stepCount">0</strong>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Array Size</span>
+                        <strong id="arraySizeStat">50</strong>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Speed</span>
+                        <strong id="speedStat">50</strong>
+                    </div>
+                </div>
+
+                <div class="progress-card">
+                    <div class="progress-top">
+                        <span>Progress</span>
+                        <strong id="progressText">0%</strong>
+                    </div>
+                    <div class="progress-bar">
+                        <div id="progressFill" class="progress-fill"></div>
+                    </div>
+                </div>
+
+                <div class="complexity-card">
+                    <div class="complexity-top">
+                        <span>Complexity</span>
+                        <span id="complexityBadge" class="complexity-badge">O(n²)</span>
+                    </div>
+                    <p id="complexityText">Bubble sort runs in quadratic time on average.</p>
+                    <div class="complexity-row">
+                        <span>Best</span>
+                        <strong id="bestCaseText">O(n)</strong>
+                    </div>
+                    <div class="complexity-row">
+                        <span>Average</span>
+                        <strong id="averageCaseText">O(n²)</strong>
+                    </div>
+                </div>
+            </aside>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
